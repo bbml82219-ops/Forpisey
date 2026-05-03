@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Grid 💖</title>
+    <style>
+        body {
+            background: black;
+            color: #ff4da6;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+            animation: glow 1s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff4da6; }
+            to { text-shadow: 0 0 25px #ff99cc; }
+        }
+
+        .loading {
+            width: 200px;
+            height: 5px;
+            background: #333;
+            margin: 20px auto;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .bar {
+            width: 0%;
+            height: 100%;
+            background: #ff4da6;
+            animation: load 5s linear forwards;
+        }
+
+        @keyframes load {
+            to { width: 100%; }
+        }
+
+        #container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr); /* 5 items per row */
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .text {
+            background: rgba(255, 77, 166, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Loading Love... 💖</h1>
+
+<div class="loading">
+    <div class="bar"></div>
+</div>
+
+<div id="container"></div>
+
+<script>
+let container = document.getElementById("container");
+let count = 0;
+
+let interval = setInterval(() => {
+    count++;
+    let div = document.createElement("div");
+    div.className = "text";
+    div.innerHTML = count + ". I love you 💕";
+    container.appendChild(div);
+
+    if (count >= 100) {
+        clearInterval(interval);
+        document.querySelector("h1").innerHTML = "For pisey 💖";
+    }
+}, 50);
+</script>
+
+</body>
+</html>
